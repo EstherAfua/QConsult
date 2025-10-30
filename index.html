@@ -1,0 +1,308 @@
+<!-- QConsult Website Prototype -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QConsult — Expert Advice, Anytime</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #fff;
+      color: #1c2c44;
+    }
+    header {
+      background-color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header img {
+      height: 45px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #1c2c44;
+      font-weight: 500;
+    }
+    nav a.book {
+      background-color: #d4af37;
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 6px;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background-color: #f7f9fc;
+    }
+    .hero h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2em;
+      color: #555;
+    }
+    .hero button {
+      margin-top: 20px;
+      background-color: #d4af37;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    section {
+      padding: 60px 80px;
+      text-align: center;
+    }
+    .steps {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .step {
+      width: 200px;
+      margin: 10px;
+    }
+    .testimonials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .testimonial {
+      background: #f7f9fc;
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      font-style: italic;
+    }
+    footer {
+      background-color: #1c2c44;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    /* Book Page */
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .cat-btn {
+      font-size: 1em;
+      border: 2px solid #1c2c44;
+      padding: 15px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      transition: 0.3s;
+    }
+    .cat-btn:hover {
+      background: #1c2c44;
+      color: white;
+    }
+    .experts {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      gap: 20px;
+    }
+    .expert-card {
+      background: #f7f9fc;
+      padding: 15px;
+      width: 250px;
+      border-radius: 10px;
+    }
+    .expert-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .book-btn {
+      background-color: #d4af37;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+    }
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact form {
+      flex: 1;
+      min-width: 250px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 250px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="logo.jpg" alt="QConsult Logo" />
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#book">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#book" class="book">Book Me</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="hero">
+  <h1>Expert Advice, Anytime.</h1>
+  <p>Connect instantly with verified professionals in law, business, finance, and career development.</p>
+  <button onclick="location.href='#book'">Book a Consultation</button>
+</div>
+
+<section>
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">🗂 Choose a Category</div>
+    <div class="step">👩‍💼 Select an Expert</div>
+    <div class="step">💻 Consult Online or In-Person</div>
+  </div>
+</section>
+
+<section>
+  <h2>What Our Clients Say</h2>
+  <div class="testimonials">
+    <div class="testimonial">“Great Service!”</div>
+    <div class="testimonial">“Very Affordable.”</div>
+    <div class="testimonial">“Quick and Reliable.”</div>
+  </div>
+</section>
+
+<!-- BOOK PAGE -->
+<section id="book">
+  <h2>Book a Professional Consultation</h2>
+  <p>Select a category to view available experts.</p>
+  <div class="categories">
+    <button class="cat-btn" onclick="showExperts('legal')">🏛️ Legal</button>
+    <button class="cat-btn" onclick="showExperts('business')">💼 Business</button>
+    <button class="cat-btn" onclick="showExperts('finance')">💰 Financial</button>
+    <button class="cat-btn" onclick="showExperts('career')">🎓 Career</button>
+  </div>
+  <div id="experts" class="experts"></div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact">
+  <h2>We’d Love to Hear from You</h2>
+  <div class="contact">
+    <form>
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <textarea placeholder="Your Message" rows="5"></textarea>
+      <button class="book-btn">Send Message</button>
+    </form>
+    <div class="contact-info">
+      <p>📍 Accra, Ghana</p>
+      <p>✉️ info@qconsult.com.gh</p>
+      <p>☎️ +233 (0) 53 601 4318</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 QConsult | info@qconsult.com.gh
+</footer>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <p>Thank you! Your consultation has been booked successfully.</p>
+    <button onclick="closePopup()" class="book-btn">Close</button>
+  </div>
+</div>
+
+<script>
+  const expertData = {
+    legal: [
+      {name: "Ama Mensah – Legal Advisor", price: "GH₵100 / 30 mins"},
+      {name: "Kofi Owusu – Corporate Lawyer", price: "GH₵150 / 45 mins"}
+    ],
+    business: [
+      {name: "Kwame Asare – Business Coach", price: "GH₵100 / 30 mins"},
+      {name: "Abena Ofori – Startup Consultant", price: "GH₵80 / 30 mins"}
+    ],
+    finance: [
+      {name: "Kojo Antwi – Financial Analyst", price: "GH₵120 / 30 mins"},
+      {name: "Akua Dapaah – Tax Consultant", price: "GH₵150 / 45 mins"}
+    ],
+    career: [
+      {name: "Nana Yaa – Career Mentor", price: "GH₵70 / 30 mins"},
+      {name: "Yaw Boateng – HR Specialist", price: "GH₵90 / 30 mins"}
+    ]
+  };
+
+  function showExperts(category) {
+    const container = document.getElementById('experts');
+    container.innerHTML = '';
+    expertData[category].forEach(exp => {
+      container.innerHTML += `
+        <div class="expert-card">
+          <img src="https://via.placeholder.com/250x150" alt="Expert" />
+          <h4>${exp.name}</h4>
+          <p>⭐️⭐️⭐️⭐️⭐️</p>
+          <p>${exp.price}</p>
+          <button class="book-btn" onclick="showPopup()">Book Now</button>
+        </div>
+      `;
+    });
+  }
+
+  function showPopup() {
+    document.getElementById('popup').style.display = 'flex';
+  }
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

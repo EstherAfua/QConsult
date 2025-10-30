@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QConsult — Expert Advice, Anytime</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy: #1c2c44;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --muted: #f3f6f9;
+      --accent-text: #0f1724;
+      --glass: rgba(255,255,255,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:var(--accent-text);
+      background:linear-gradient(180deg,#ffffff 0%,#f7f9fc 100%);
+      overflow-x:hidden;
+    }
+
+    header{
+      position:sticky;top:0;z-index:999;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(4px);
+      box-shadow:0 4px 18px rgba(28,44,68,0.06);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 28px;
+    }
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:44px;width:auto}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{
+      color:var(--navy);text-decoration:none;font-weight:600;
+      padding:8px 10px;border-radius:8px;transition:all .2s ease;
+    }
+    nav a:hover{color:var(--white);background:linear-gradient(90deg,var(--gold),#c99f2b);transform:translateY(-2px)}
+    .btn-book{
+      background:var(--gold);color:var(--white);
+      padding:8px 14px;border-radius:8px;font-weight:700;
+      box-shadow:0 6px 18px rgba(212,175,55,0.18);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;padding:72px 28px 60px;text-align:center;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      gap:40px;max-width:1200px;margin:28px auto 0;
+    }
+    .hero h1{font-size:34px;margin:0 0 12px;color:var(--navy)}
+    .hero p{margin:0 0 20px;color:#334156;font-size:16px}
+    .hero .cta{display:flex;gap:12px;align-items:center}
+    .hero .cta .btn{
+      background:var(--gold);color:var(--white);border:none;
+      padding:12px 18px;border-radius:10px;font-weight:700;
+      cursor:pointer;box-shadow:0 8px 20px rgba(212,175,55,0.16);
+      transition:transform .18s ease;
+    }
+    .hero .cta .btn:hover{transform:translateY(-3px)}
+    .hero .cta .secondary{
+      background:transparent;border:2px solid var(--navy);
+      color:var(--navy);padding:10px 14px;border-radius:10px;cursor:pointer;
+    }
+
+    /* Floating shapes */
+    .float-shape{
+      position:absolute;border-radius:12px;
+      background:linear-gradient(180deg,rgba(28,44,68,0.06),rgba(28,44,68,0.02));
+      box-shadow:0 10px 30px rgba(28,44,68,0.04);
+      animation:floaty 6s ease-in-out infinite;
+      z-index:0;pointer-events:none;
+    }
+    .shape-1{width:180px;height:120px;top:10px;right:10%}
+    .shape-2{width:95px;height:95px;top:120px;left:6%;border-radius:50%;animation-duration:8s}
+    .shape-3{width:140px;height:70px;bottom:-10px;right:20%;transform:rotate(25deg);animation-duration:7s}
+    @keyframes floaty{
+      0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}
+    }
+
+    /* How it works */
+    .how{max-width:1200px;margin:36px auto;padding:28px;
+      display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+    .step{
+      flex:1;min-width:180px;background:var(--white);
+      border-radius:12px;padding:18px;text-align:center;
+      box-shadow:0 6px 20px rgba(18,33,54,0.04);
+      transition:transform .18s ease,box-shadow .18s;
+      display:flex;flex-direction:column;gap:10px;align-items:center;
+    }
+    .step:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(18,33,54,0.08)}
+
+    /* Testimonials */
+    .testimonials{
+      max-width:1200px;margin:20px auto 48px;display:flex;gap:18px;
+      flex-wrap:wrap;justify-content:center;
+    }
+    .testimonial{
+      min-width:220px;background:var(--muted);padding:18px;
+      border-radius:12px;font-style:italic;box-shadow:0 8px 22px rgba(18,33,54,0.03);
+      text-align:center;
+    }
+
+    /* About Section */
+    .about-section{background:var(--navy);color:var(--white);padding:56px 24px;margin-top:36px;overflow:hidden}
+    .about-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .about-left h2{color:var(--gold);font-size:22px;margin-bottom:12px}
+    .cards{display:flex;flex-direction:column;gap:14px}
+    .card{
+      background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);
+      padding:18px;border-radius:12px;cursor:pointer;
+      transition:background .25s ease,transform .2s ease,box-shadow .2s ease;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,0.25);
+      background:linear-gradient(90deg,var(--gold),#c99f2b);color:var(--navy)}
+    .card .reveal{max-height:0;overflow:hidden;opacity:0;
+      transition:max-height .35s ease,opacity .25s ease}
+    .card:hover .reveal{max-height:400px;opacity:1;margin-top:10px}
+    .card.open{background:linear-gradient(90deg,var(--gold),#c99f2b);color:var(--navy)}
+    .card.open .reveal{max-height:400px;opacity:1}
+
+    /* Book Section */
+    .book-section{max-width:1100px;margin:36px auto;padding:28px;text-align:center}
+    .cat-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+    .cat-btn{
+      border:2px solid var(--navy);background:white;color:var(--navy);
+      padding:12px 16px;border-radius:10px;cursor:pointer;min-width:120px;
+      font-weight:600;transition:all .18s ease;
+    }
+    .cat-btn:hover{background:var(--navy);color:white;transform:translateY(-4px)}
+    .experts-grid{
+      display:none;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;margin-top:18px;
+    }
+    .expert-card{
+      background:var(--white);padding:12px;border-radius:12px;
+      box-shadow:0 8px 30px rgba(28,44,68,0.04);text-align:center;
+    }
+    .expert-card img{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    .rating{color:#f5b700;margin:6px 0}
+
+   /* Contact */
+    .contact{
+      max-width:1100px; margin:36px auto; padding:28px; display:grid; grid-template-columns:1fr 320px; gap:28px;
+    }
+    .contact form{ background:var(--white); padding:18px; border-radius:12px; box-shadow:0 10px 30px rgba(28,44,68,0.04) }
+    .contact input,.contact textarea{
+      width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #d7e0ea;
+    }
+    .contact .contact-info{
+      background:var(--muted); padding:18px; border-radius:12px; display:flex; flex-direction:column; gap:8px; justify-content:center;
+    }
+
+    /* Popup */
+    .popup{
+      display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);
+      justify-content:center;align-items:center;z-index:9999;
+    }
+    .popup.open{display:flex}
+    .popup-card{background:white;padding:22px;border-radius:12px;width:320px;text-align:center}
+
+    footer{background:var(--navy);color:var(--white);text-align:center;padding:18px 14px;font-size:14px;margin-top:26px}
+
+    @media(max-width:900px){.about-container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="QConsult logo" onerror="this.src='https://via.placeholder.com/140x44?text=QConsult'">
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#book">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" class="btn-book">Book Me</a>
+    </nav>
+  </header>
+
+  <!-- Floating shapes -->
+  <div class="float-shape shape-1"></div>
+  <div class="float-shape shape-2"></div>
+  <div class="float-shape shape-3"></div>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero">
+      <h1>Expert Advice, Anytime.</h1>
+      <p>Connect instantly with verified professionals in law, business, finance, and career development.</p>
+      <div class="cta">
+        <button class="btn" onclick="scrollToId('book')">Book a Consultation</button>
+        <button class="secondary" onclick="scrollToId('about')">Learn About Us</button>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="step">🗂<b>Choose a Category</b><div>Legal, Business, Financial, Career</div></div>
+      <div class="step">👩‍💼<b>Select an Expert</b><div>Verified professionals & ratings</div></div>
+      <div class="step">💻<b>Consult Online or In-Person</b><div>Secure and easy booking</div></div>
+    </section>
+
+    <section>
+      <div style="text-align:center"><h2>What Our Clients Say</h2></div>
+      <div class="testimonials">
+        <div class="testimonial">“Great Service!”</div>
+        <div class="testimonial">“Very Affordable.”</div>
+        <div class="testimonial">“Quick and Reliable.”</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+      <div class="about-container">
+        <div class="about-left">
+          <h2>At QConsult,</h2>
+          <p>We connect you to the right experts, anytime, anywhere.</p>
+          <p>Our platform is designed to make professional consultation accessible, affordable, and convenient for everyone, regardless of location or background.</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="title">Mission</div>
+            <div class="reveal">To make professional consultation accessible, affordable, and convenient for everyone, regardless of location or background.</div>
+          </div>
+          <div class="card"><div class="title">Vision</div>
+            <div class="reveal">To become Ghana’s most trusted and reliable digital platform for expert consultation, setting the standard for professionalism and convenience in Africa.</div>
+          </div>
+          <div class="card"><div class="title">Core Values</div>
+            <div class="reveal">
+              <ul>
+                <li><b>Trust:</b> Experts are verified.</li>
+                <li><b>Accessibility:</b> 24/7 service on web & mobile.</li>
+                <li><b>Affordability:</b> Competitive pricing.</li>
+                <li><b>Confidentiality:</b> Private & protected.</li>
+                <li><b>Innovation:</b> Simple tech solutions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK -->
+    <section id="book" class="book-section">
+      <h2>Book a Professional Consultation</h2>
+      <p>Select a category to view available experts.</p>
+      <div class="cat-row">
+        <button class="cat-btn" onclick="showExperts('legal')">🏛️ Legal</button>
+        <button class="cat-btn" onclick="showExperts('business')">💼 Business</button>
+        <button class="cat-btn" onclick="showExperts('finance')">💰 Financial</button>
+        <button class="cat-btn" onclick="showExperts('career')">🎓 Career</button>
+      </div>
+      <div id="expertsGrid" class="experts-grid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <form onsubmit="event.preventDefault();alert('This is a demo contact form — not functional.');">
+        <h2>We’d Love to Hear from You</h2>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="cat-btn" style="background:var(--navy);color:white;border:none">Send Message</button>
+      </form>
+      <div class="contact-info">
+        <div style="font-weight:700;font-size:18px">Contact</div>
+        <div>📍 Accra, Ghana</div>
+        <div>✉️ info@qconsult.com.gh</div>
+        <div>☎️ +233 (0) 53 601 4318</div>
+        <div style="margin-top:12px;font-size:13px;color:#ddd">© 2025 QConsult</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 QConsult | info@qconsult.com.gh</footer>
+
+  <div id="popup" class="popup">
+    <div class="popup-card">
+      <h3>Booking Confirmed</h3>
+      <p id="popupText">Thank you! Your consultation has been booked successfully.</p>
+      <button class="cat-btn" style="background:var(--navy);color:white;border:none" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /* Smooth scroll */
+    function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+    /* Expert data */
+    const expertData={
+      legal:[
+        {name:"Ama Mensah – Legal Advisor",price:"GH₵100 / 30 mins"},
+        {name:"Kofi Owusu – Corporate Lawyer",price:"GH₵150 / 45 mins"}
+      ],
+      business:[
+        {name:"Kwame Asare – Business Coach",price:"GH₵100 / 30 mins"},
+        {name:"Abena Ofori – Startup Consultant",price:"GH₵80 / 30 mins"}
+      ],
+      finance:[
+        {name:"Kojo Antwi – Financial Analyst",price:"GH₵120 / 30 mins"},
+        {name:"Akua Dapaah – Tax Consultant",price:"GH₵150 / 45 mins"}
+      ],
+      career:[
+        {name:"Nana Yaa – Career Mentor",price:"GH₵70 / 30 mins"},
+        {name:"Yaw Boateng – HR Specialist",price:"GH₵90 / 30 mins"}
+      ]
+    };
+
+    /* Show experts only when category clicked */
+    function showExperts(cat){
+      const grid=document.getElementById('expertsGrid');
+      grid.style.display='grid'; // reveal grid
+      grid.innerHTML='';
+      expertData[cat].forEach(e=>{
+        grid.innerHTML+=`
+          <div class="expert-card">
+            <img src="https://via.placeholder.com/250x150?text=${encodeURIComponent(e.name)}" alt="Expert">
+            <h4>${e.name}</h4>
+            <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+            <p>${e.price}</p>
+            <button class="cat-btn" style="background:var(--navy);color:white;border:none" onclick="bookNow('${e.name}')">Book Now</button>
+          </div>`;
+      });
+      grid.scrollIntoView({behavior:'smooth'});
+    }
+
+    function bookNow(name){
+      document.getElementById('popupText').innerText=`Thank you! Your consultation with ${name} has been booked successfully.`;
+      document.getElementById('popup').classList.add('open');
+    }
+    function closePopup(){document.getElementById('popup').classList.remove('open');}
+  </script>
+</body>
+</html>
